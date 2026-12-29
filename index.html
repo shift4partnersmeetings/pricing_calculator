@@ -195,6 +195,8 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
 
 .copy { align-self: stretch; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 11px 16px; cursor: pointer; }
 .copy:hover { filter: brightness(1.08); }
+.copy:disabled { opacity: 0.5; cursor: not-allowed; filter: none; }
+.req { font-size: 12px; font-weight: 600; color: var(--warn); background: var(--warn-soft); padding: 1px 8px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
 .copy-out { display: none; white-space: pre-wrap; font-size: 13px; background: var(--sunken); border-radius: 10px; padding: 12px; margin: 0; font-family: var(--font-body); }
 .copy-out.show { display: block; }
 
@@ -235,13 +237,13 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
         <div class="step-head"><span class="step-num">1</span><h2>Choose a bundle</h2></div>
         <div class="choices" role="radiogroup" aria-label="Bundle">
           <label class="choice">
-            <input type="radio" name="bundle" id="bundle-starter" value="starter">
+            <input type="radio" name="bundle" id="bundle-starter" value="starter" checked>
             <span class="choice-title">Starter</span>
             <span class="choice-price">$0 or $99 per month</span>
             <span class="choice-desc">1 workstation plus 1 more item: a handheld, a tablet or an accessory. Up to 2 devices. Online ordering is $34.99 per month.</span>
           </label>
           <label class="choice">
-            <input type="radio" name="bundle" id="bundle-pro" value="pro" checked>
+            <input type="radio" name="bundle" id="bundle-pro" value="pro">
             <span class="choice-title">Pro</span>
             <span class="choice-price">$0 or $199 per month</span>
             <span class="choice-desc">Any mix of up to 5 workstations, mobile solutions or accessories. Online ordering is included.</span>
@@ -255,8 +257,8 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
         <div class="step-head"><span class="step-num">2</span><h2>Processing volume and pricing</h2></div>
         <p class="step-note">These two answers decide whether the monthly bundle fee is $0.</p>
         <div class="field">
-          <label for="volume">Merchant’s average monthly card processing volume</label>
-          <div class="money-input"><span>$</span><input type="number" id="volume" min="0" step="1000" value="65000" inputmode="numeric"></div>
+          <label for="volume">Merchant’s average monthly card processing volume <span class="req">Required</span></label>
+          <div class="money-input"><span>$</span><input type="number" id="volume" min="0" step="1000" value="0" inputmode="numeric" required aria-required="true"></div>
           <div class="chips" aria-label="Quick volume amounts">
             <button type="button" class="chip" data-vol="30000">$30,000</button>
             <button type="button" class="chip" data-vol="50000">$50,000</button>
@@ -265,10 +267,10 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
           </div>
         </div>
         <div class="field">
-          <span class="legend" id="pricing-legend">Merchant’s processing pricing</span>
+          <span class="legend" id="pricing-legend">Merchant’s processing pricing <span class="req">Required</span></span>
           <div class="choices compact" role="radiogroup" aria-labelledby="pricing-legend">
             <label class="choice">
-              <input type="radio" name="pricing" id="pricing-advantage" value="advantage" checked>
+              <input type="radio" name="pricing" id="pricing-advantage" value="advantage">
               <span class="choice-title">Advantage Program</span>
             </label>
             <label class="choice">
@@ -390,16 +392,16 @@ const PRICING = {
   waivedMonths: 2, /* assumption: bundle billing starts 60 days after the order date */
   services: { gift: 2500, workforce: 3500 },
   items: [
-    { id: 'ws', name: 'Workstation', group: 'ws', price: 5900, qty: 2 },
-    { id: 'handheld', name: 'Handheld / Handheld+', group: 'mobile', price: 3999, qty: 2 },
+    { id: 'ws', name: 'Workstation', group: 'ws', price: 5900, qty: 1 },
+    { id: 'handheld', name: 'Handheld / Handheld+', group: 'mobile', price: 3999, qty: 0 },
     { id: 'tablet', name: 'Tablet', group: 'mobile', price: 3999, qty: 0 },
     { id: 'kiosk', name: 'Kiosk', group: 'acc', price: 3999, qty: 0 },
     { id: 'cfd', name: 'Customer-facing Display', group: 'acc', price: 3999, qty: 0 },
     { id: 'kds16', name: 'Kitchen Display System, 16″', group: 'acc', price: 3999, qty: 0 },
-    { id: 'kds22', name: 'Kitchen Display System, 22″', group: 'acc', price: 3999, qty: 1 },
+    { id: 'kds22', name: 'Kitchen Display System, 22″', group: 'acc', price: 3999, qty: 0 },
     { id: 'bump', name: 'Kitchen Display System Bump Bar', group: 'acc', price: 999, qty: 0 },
     { id: 'pinpad', name: 'EMV/NFC PIN Pad', group: 'acc', price: 999, qty: 0 },
-    { id: 'printer', name: 'Remote Printer (thermal or dot matrix)', group: 'acc', price: 999, qty: 1 },
+    { id: 'printer', name: 'Remote Printer (thermal or dot matrix)', group: 'acc', price: 999, qty: 0 },
     { id: 'label', name: 'Label Printer', group: 'acc', price: 2999, qty: 0 },
     { id: 'scale', name: 'Digital Scale', group: 'acc', price: 4999, qty: 0 },
     { id: 'cid2', name: 'Caller ID, 2-line', group: 'acc', price: 999, qty: 0 },
@@ -528,7 +530,7 @@ function estimate(input) {
     return {
       bundle: $('bundle-pro').checked ? 'pro' : 'starter',
       volume: Math.max(0, parseFloat($('volume').value) || 0),
-      pricing: $('pricing-advantage').checked ? 'advantage' : ($('pricing-flat').checked ? 'flat' : 'other'),
+      pricing: $('pricing-advantage').checked ? 'advantage' : ($('pricing-flat').checked ? 'flat' : ($('pricing-other').checked ? 'other' : '')),
       qty: qty,
       olo: $('svc-olo').checked,
       gift: $('svc-gift').checked,
@@ -566,6 +568,11 @@ function estimate(input) {
     ['bundle-note', 'equip-alert'].forEach(function (id) { $(id).textContent = notice; $(id).hidden = !notice; });
     const r = estimate(input);
     const starter = input.bundle === 'starter';
+    const missing = [];
+    if (!(input.volume > 0)) missing.push('Enter the merchant’s average monthly card processing volume.');
+    if (!input.pricing) missing.push('Choose the merchant’s processing pricing.');
+    const complete = missing.length === 0;
+    const missingList = '<ul class="checks">' + missing.map(function (m) { return '<li><span class="mark no">•</span><span>' + m + '</span></li>'; }).join('') + '</ul>';
 
     /* Step 2: qualification status */
     const short = r.minVolume - input.volume;
@@ -582,6 +589,11 @@ function estimate(input) {
           ? 'The processing pricing qualifies.'
           : 'Pricing must be the Advantage Program or a flat rate of 2.99% + $0.15 or higher.') + '</span></li>' +
       '</ul>';
+
+    if (!complete) {
+      $('status').className = 'status';
+      $('status').innerHTML = '<span class="status-title">Complete the required fields to check for the $0 bundle fee</span>' + missingList;
+    }
 
     /* Step 3: slots and per-row status */
     let pips = '';
@@ -621,7 +633,7 @@ function estimate(input) {
     if (r.bonusUnavailable) note = 'The signing bonus starts at $50,000 in average monthly volume. This estimate uses the $0 bundle fee option instead.';
     else if (r.incentive === 'bonus') note = 'At ' + dollars(input.volume) + ' in monthly volume the signing bonus is ' + dollars(r.bonus) + '.';
     else if (r.bonus > 0) note = 'At this volume the merchant could choose a ' + dollars(r.bonus) + ' signing bonus instead.';
-    $('incentive-note').textContent = note;
+    $('incentive-note').textContent = complete ? note : '';
 
     /* Summary */
     $('total').textContent = usd(r.monthly);
@@ -666,6 +678,18 @@ function estimate(input) {
           ? 'The $0 bundle fee figure is ' + usd(r.standardFee) + ' for each of the ' + r.billedMonths + ' billed months and assumes the merchant qualifies every month.'
           : 'The merchant does not currently meet the requirements for the $0 bundle fee, so its value is shown as $0.') + '</p>';
     } else {
+      cmp.hidden = true;
+      cmp.innerHTML = '';
+    }
+
+    /* Nothing is totalled until the required fields are complete. */
+    $('copy').disabled = !complete;
+    if (!complete) {
+      $('total').textContent = '—';
+      pill.className = 'pill warn';
+      pill.textContent = 'Estimate incomplete';
+      $('either').innerHTML = '';
+      $('lines').innerHTML = '<div><h3>Needed for the estimate</h3>' + missingList + '</div>';
       cmp.hidden = true;
       cmp.innerHTML = '';
     }
@@ -716,6 +740,7 @@ function estimate(input) {
   });
 
   $('calc').addEventListener('submit', function (ev) { ev.preventDefault(); });
+  $('volume').addEventListener('focus', function () { this.select(); });
 
   $('copy').addEventListener('click', function () {
     const btn = $('copy');
