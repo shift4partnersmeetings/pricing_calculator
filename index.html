@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dine bundle pricing calculator</title>
+<title>Dine bundle pricing calculator (internal)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
@@ -222,9 +222,10 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
   <header class="masthead">
     <div class="masthead-top">
       <span class="product">Shift4 Dine</span>
+      <span class="draft">For sales and partner use. Not customer facing.</span>
     </div>
     <h1>Bundle pricing calculator</h1>
-    <p class="lede">Estimate the monthly cost of a Starter or Pro bundle for one restaurant location. Pricing applies to new Shift4 Dine merchants in the United States from January 6, 2027.</p>
+    <p class="lede">Estimate which bundle fits a merchant, what it would cost each month for one location, and how the $0 bundle fee compares with the signing bonus. Pricing applies to new Shift4 Dine merchants in the United States from January 6, 2027.</p>
   </header>
 
   <div class="layout">
@@ -247,14 +248,14 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
           </label>
         </div>
         <p class="notice" id="bundle-note" aria-live="polite" hidden></p>
-        <p class="step-note">Both bundles include Customer Hub, onboarding, training and 24/7 technical support. Larger or multi-site operations can ask about custom Enterprise pricing.</p>
+        <p class="step-note">Both bundles include Customer Hub, onboarding, training and 24/7 technical support. Larger or multi-site merchants need a custom Enterprise quote.</p>
       </fieldset>
 
       <fieldset class="step">
         <div class="step-head"><span class="step-num">2</span><h2>Processing volume and pricing</h2></div>
         <p class="step-note">These two answers decide whether the monthly bundle fee is $0.</p>
         <div class="field">
-          <label for="volume">Average monthly card processing volume</label>
+          <label for="volume">Merchant’s average monthly card processing volume</label>
           <div class="money-input"><span>$</span><input type="number" id="volume" min="0" step="1000" value="65000" inputmode="numeric"></div>
           <div class="chips" aria-label="Quick volume amounts">
             <button type="button" class="chip" data-vol="30000">$30,000</button>
@@ -264,7 +265,7 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
           </div>
         </div>
         <div class="field">
-          <span class="legend" id="pricing-legend">Processing pricing</span>
+          <span class="legend" id="pricing-legend">Merchant’s processing pricing</span>
           <div class="choices compact" role="radiogroup" aria-labelledby="pricing-legend">
             <label class="choice">
               <input type="radio" name="pricing" id="pricing-advantage" value="advantage" checked>
@@ -281,7 +282,7 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
           </div>
         </div>
         <div class="status" id="status" aria-live="polite"></div>
-        <p class="step-note">The $0 bundle fee is reviewed every month using your average processing volume over the previous three months, so the fee can change from month to month.</p>
+        <p class="step-note">The $0 bundle fee is reviewed every month using the merchant’s average processing volume over the previous three months, so the fee can change from month to month.</p>
       </fieldset>
 
       <fieldset class="step">
@@ -322,12 +323,12 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
           <label class="choice">
             <input type="radio" name="incentive" id="incentive-waiver" value="waiver" checked>
             <span class="choice-title">$0 monthly bundle fee</span>
-            <span class="choice-desc">The bundle fee is waived in every month you meet the volume and pricing requirements.</span>
+            <span class="choice-desc">The bundle fee is waived in every month the merchant meets the volume and pricing requirements.</span>
           </label>
           <label class="choice">
             <input type="radio" name="incentive" id="incentive-bonus" value="bonus">
             <span class="choice-title">One-time signing bonus</span>
-            <span class="choice-desc">$5,000 at $50,000 to $99,999 in average monthly volume, or $10,000 at $100,000 or more. You pay the standard bundle fee.</span>
+            <span class="choice-desc">$5,000 at $50,000 to $99,999 in average monthly volume, or $10,000 at $100,000 or more. The merchant pays the standard bundle fee.</span>
           </label>
         </div>
         <div class="field">
@@ -343,7 +344,7 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
     </form>
 
     <aside class="summary" aria-label="Estimate summary">
-      <h2>Your estimate</h2>
+      <h2>Merchant estimate</h2>
       <div class="total" aria-live="polite">
         <div class="total-num"><span id="total">$0.00</span> <small>per month</small></div>
         <span class="pill" id="pill"></span>
@@ -359,9 +360,10 @@ select { border: 1.5px solid var(--line); border-radius: 10px; background: var(-
   <section class="fine">
     <h2>What to know about this estimate</h2>
     <ul>
-      <li>This is an estimate for planning. It is not a quote or an offer. Your proposal and Merchant Processing Agreement set the final pricing.</li>
+      <li>This tool is for Direct Sales Reps, Partners and Partner Managers. It is not designed to be shared with merchants.</li>
+      <li>This is an estimate for planning. It is not a quote or an offer. The proposal and Merchant Processing Agreement set the final pricing.</li>
       <li>Card processing fees, taxes, shipping and site preparation such as cabling are not included.</li>
-      <li>The $0 bundle fee is reviewed every month using your average processing volume over the previous three months, so the fee can change from month to month.</li>
+      <li>The $0 bundle fee is reviewed every month using the merchant’s average processing volume over the previous three months, so the fee can change from month to month.</li>
       <li>Monthly bundle billing starts 60 days after the initial order date. Add-ons beyond the bundle and services bill from go-live.</li>
       <li>Workstations, handhelds and tablets are devices. Devices fill bundle slots first, then the highest-priced accessories.</li>
       <li>Starter allows 1 workstation and up to 2 devices in total. A second workstation or a third device requires Pro.</li>
@@ -570,14 +572,14 @@ function estimate(input) {
     $('status').className = 'status ' + (r.qualifies ? 'good' : 'warn');
     $('status').innerHTML =
       '<span class="status-title">' + (r.qualifies
-        ? 'You meet the requirements for a $0 ' + r.bundleName + ' bundle fee'
+        ? 'The merchant meets the requirements for a $0 ' + r.bundleName + ' bundle fee'
         : 'The standard ' + usd(r.standardFee) + ' ' + r.bundleName + ' bundle fee applies') + '</span>' +
       '<ul class="checks">' +
         '<li><span class="mark ' + (r.volOk ? 'yes">✓' : 'no">✕') + '</span><span>' + (r.volOk
           ? 'Volume of ' + dollars(input.volume) + ' meets the ' + dollars(r.minVolume) + ' monthly minimum.'
           : 'Volume is ' + dollars(short) + ' below the ' + dollars(r.minVolume) + ' monthly minimum.') + '</span></li>' +
         '<li><span class="mark ' + (r.rateOk ? 'yes">✓' : 'no">✕') + '</span><span>' + (r.rateOk
-          ? 'Your processing pricing qualifies.'
+          ? 'The processing pricing qualifies.'
           : 'Pricing must be the Advantage Program or a flat rate of 2.99% + $0.15 or higher.') + '</span></li>' +
       '</ul>';
 
@@ -618,7 +620,7 @@ function estimate(input) {
     let note = '';
     if (r.bonusUnavailable) note = 'The signing bonus starts at $50,000 in average monthly volume. This estimate uses the $0 bundle fee option instead.';
     else if (r.incentive === 'bonus') note = 'At ' + dollars(input.volume) + ' in monthly volume the signing bonus is ' + dollars(r.bonus) + '.';
-    else if (r.bonus > 0) note = 'At this volume you could choose a ' + dollars(r.bonus) + ' signing bonus instead.';
+    else if (r.bonus > 0) note = 'At this volume the merchant could choose a ' + dollars(r.bonus) + ' signing bonus instead.';
     $('incentive-note').textContent = note;
 
     /* Summary */
@@ -629,8 +631,8 @@ function estimate(input) {
     else { pill.className = 'pill warn'; pill.textContent = 'Standard bundle fee applied'; }
 
     $('either').innerHTML = r.incentive === 'bonus' ? '' :
-      '<div class="' + (r.qualifies ? 'now' : '') + '"><span>In months you qualify</span><strong>' + usd(r.monthlyQualifying) + '</strong></div>' +
-      '<div class="' + (r.qualifies ? '' : 'now') + '"><span>In months you don’t</span><strong>' + usd(r.monthlyStandard) + '</strong></div>';
+      '<div class="' + (r.qualifies ? 'now' : '') + '"><span>In months the merchant qualifies</span><strong>' + usd(r.monthlyQualifying) + '</strong></div>' +
+      '<div class="' + (r.qualifies ? '' : 'now') + '"><span>In months they don’t</span><strong>' + usd(r.monthlyStandard) + '</strong></div>';
 
     const included = r.equipment.filter(function (e) { return e.included; });
     const extra = r.equipment.filter(function (e) { return e.extra; });
@@ -661,8 +663,8 @@ function estimate(input) {
         '<div class="bar-row' + (waiverBest ? ' best' : '') + '"><span>$0 bundle fee over ' + r.term + ' months</span><strong>' + dollars(waiver) + '</strong><div class="bar"><i style="width:' + (waiver / max * 100).toFixed(1) + '%"></i></div></div>' +
         '<div class="bar-row' + (waiverBest ? '' : ' best') + '"><span>One-time signing bonus</span><strong>' + dollars(r.bonus) + '</strong><div class="bar"><i style="width:' + (r.bonus / max * 100).toFixed(1) + '%"></i></div></div>' +
         '<p>' + (r.qualifies
-          ? 'The $0 bundle fee figure is ' + usd(r.standardFee) + ' for each of the ' + r.billedMonths + ' billed months and assumes you qualify every month.'
-          : 'You do not currently meet the requirements for the $0 bundle fee, so its value is shown as $0.') + '</p>';
+          ? 'The $0 bundle fee figure is ' + usd(r.standardFee) + ' for each of the ' + r.billedMonths + ' billed months and assumes the merchant qualifies every month.'
+          : 'The merchant does not currently meet the requirements for the $0 bundle fee, so its value is shown as $0.') + '</p>';
     } else {
       cmp.hidden = true;
       cmp.innerHTML = '';
@@ -680,7 +682,7 @@ function estimate(input) {
     r.services.forEach(function (s) { t.push('  ' + s.name + ': ' + (s.included ? 'Included' : usd(s.cost) + '/mo')); });
     t.push('');
     t.push('Estimated monthly total: ' + usd(r.monthly));
-    if (r.incentive !== 'bonus') t.push('In months you qualify: ' + usd(r.monthlyQualifying) + ' | In months you don\'t: ' + usd(r.monthlyStandard));
+    if (r.incentive !== 'bonus') t.push('In months the merchant qualifies: ' + usd(r.monthlyQualifying) + ' | In months they don\'t: ' + usd(r.monthlyStandard));
     t.push('Annual Service & Maintenance fee: ' + usd(r.annualFee) + ' per year');
     if (r.incentive === 'bonus') t.push('One-time signing bonus: ' + dollars(r.bonus));
     t.push('');
